@@ -1,0 +1,197 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Ticket #{{ ticket.id }}
+{% endblock %}
+
+
+{% block body %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h1>
+        🎫 Ticket #{{ ticket.id }}
+    </h1>
+
+
+    <a href="{{ path('app_ticket_index') }}"
+       class="btn btn-outline-secondary">
+
+        ← Retour aux tickets
+
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+
+    <div class="card-header d-flex justify-content-between align-items-center">
+
+        <h5 class="mb-0">
+            Informations du ticket
+        </h5>
+
+
+        {% if ticket.status.name == 'Résolu' %}
+
+            <span class="badge bg-success fs-6">
+                Résolu
+            </span>
+
+
+        {% elseif ticket.status.name == 'En cours' %}
+
+            <span class="badge bg-warning text-dark fs-6">
+                En cours
+            </span>
+
+
+        {% else %}
+
+            <span class="badge bg-primary fs-6">
+                {{ ticket.status.name }}
+            </span>
+
+        {% endif %}
+
+
+    </div>
+
+
+    <div class="card-body">
+
+
+        <div class="row mb-3">
+
+
+            <div class="col-md-6">
+
+                <strong>Auteur :</strong>
+
+                <p>
+                    {{ ticket.author }}
+                </p>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <strong>Catégorie :</strong>
+
+                <p>
+                    {{ ticket.category.name }}
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="mb-3">
+
+            <strong>Description :</strong>
+
+            <div class="border rounded p-3 bg-light mt-2">
+
+                {{ ticket.description|nl2br }}
+
+            </div>
+
+        </div>
+
+
+
+        <div class="row">
+
+
+            <div class="col-md-6">
+
+                <strong>Date d'ouverture :</strong>
+
+                <p>
+
+                    {{ ticket.openedAt|date('d/m/Y H:i') }}
+
+                </p>
+
+            </div>
+
+
+
+            <div class="col-md-6">
+
+                <strong>Date de clôture :</strong>
+
+                <p>
+
+                    {% if ticket.closedAt %}
+
+                        {{ ticket.closedAt|date('d/m/Y H:i') }}
+
+                    {% else %}
+
+                        <span class="text-muted">
+                            Non clôturé
+                        </span>
+
+                    {% endif %}
+
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<div class="mt-4 d-flex gap-2">
+
+
+    <a href="{{ path('app_ticket_edit', {'id': ticket.id}) }}"
+       class="btn btn-secondary">
+
+        ✏️ Modifier
+
+    </a>
+
+
+
+    {% if ticket.status.name != 'Résolu' %}
+
+        <form method="post"
+              action="{{ path('app_ticket_close', {'id': ticket.id}) }}">
+
+            <input type="hidden"
+                   name="_token"
+                   value="{{ csrf_token('close' ~ ticket.id) }}">
+
+
+            <button class="btn btn-success">
+
+                ✅ Clôturer le ticket
+
+            </button>
+
+        </form>
+
+
+    {% endif %}
+
+
+</div>
+
+
+{% endblock %}

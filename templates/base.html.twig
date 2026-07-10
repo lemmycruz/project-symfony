@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>
+        {% block title %}Gestion des tickets{% endblock %}
+    </title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {% block stylesheets %}
+        {{ importmap('app') }}
+    {% endblock %}
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+
+        <a class="navbar-brand" href="{{ path('app_home') }}">
+            🎫 Gestion Tickets
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ path('app_home') }}">
+                        Accueil
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ path('app_ticket_index') }}">
+                        Tickets
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ path('app_category_index') }}">
+                        Catégories
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ path('app_status_index') }}">
+                        Statuts
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{{ path('app_responsable_index') }}">
+                        Responsables
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <ul class="navbar-nav">
+
+                {% if app.user %}
+
+                    <li class="nav-item">
+                        <span class="navbar-text me-3">
+                            👤 {{ app.user.email }}
+                        </span>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-outline-danger"
+                           href="{{ path('app_logout') }}">
+                            Déconnexion
+                        </a>
+                    </li>
+
+                {% else %}
+
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light"
+                           href="{{ path('app_login') }}">
+                            Connexion
+                        </a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+</nav>
+
+
+<main class="container py-4">
+
+    {% for message in app.flashes('success') %}
+
+        <div class="alert alert-success shadow-sm">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+
+    {% block body %}{% endblock %}
+
+</main>
+
+
+</body>
+
+</html>

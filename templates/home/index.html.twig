@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Accueil - Gestion des tickets
+{% endblock %}
+
+{% block body %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="text-center mb-5">
+
+            <h1 class="display-5 fw-bold">
+                🎫 Gestion des tickets
+            </h1>
+
+            <p class="lead text-muted">
+                Déclarez votre problème et suivez son traitement simplement.
+            </p>
+
+        </div>
+
+
+        <div class="card shadow-sm">
+
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    Nouveau ticket
+                </h4>
+            </div>
+
+
+            <div class="card-body">
+
+                {{ form_start(form) }}
+
+                    <div class="mb-3">
+                        {{ form_label(form.author) }}
+                        {{ form_widget(form.author, {
+                            'attr': {
+                                'class': 'form-control'
+                            }
+                        }) }}
+                        {{ form_errors(form.author) }}
+                    </div>
+
+
+                    <div class="mb-3">
+                        {{ form_label(form.category) }}
+                        {{ form_widget(form.category, {
+                            'attr': {
+                                'class': 'form-select'
+                            }
+                        }) }}
+                        {{ form_errors(form.category) }}
+                    </div>
+
+
+                    <div class="mb-3">
+                        {{ form_label(form.description) }}
+                        {{ form_widget(form.description, {
+                            'attr': {
+                                'class': 'form-control',
+                                'rows': 5,
+                                'placeholder': 'Décrivez votre problème...'
+                            }
+                        }) }}
+                        {{ form_errors(form.description) }}
+                    </div>
+
+
+                    <div class="text-end">
+
+                        <button class="btn btn-primary btn-lg">
+                            Envoyer le ticket
+                        </button>
+
+                    </div>
+
+
+                {{ form_end(form) }}
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catégories{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1>
+            Gestion des catégories
+        </h1>
+
+        <a href="{{ path('app_category_new') }}" class="btn btn-primary">
+            + Nouvelle catégorie
+        </a>
+
+    </div>
+
+
+    <table class="table table-hover shadow">
+
+        <thead class="table-dark">
+
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Actions</th>
+        </tr>
+
+        </thead>
+
+
+        <tbody>
+
+        {% for category in categories %}
+
+        <tr>
+
+            <td>
+                {{ category.id }}
+            </td>
+
+
+            <td>
+                <span class="badge bg-info text-dark">
+                    {{ category.name }}
+                </span>
+            </td>
+
+
+            <td>
+
+                <a href="{{ path('app_category_edit', {'id': category.id}) }}"
+                   class="btn btn-sm btn-warning">
+                    Modifier
+                </a>
+
+
+                {{ include('category/_delete_form.html.twig') }}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
